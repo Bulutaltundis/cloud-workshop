@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cloud Workshop</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/cloud-workshop-logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Baloo 2 ve Nunito (SIL Open Font License 1.1) — Google Fonts'tan yerel kopya: okul ağı kapalıyken de çalışır, öğrenci tarayıcısı üçüncü tarafa istek atmaz. Yalnızca Türkçe için gereken latin ve latin-ext alt kümeleri. */
@@ -5670,7 +5670,7 @@ a.btn:active,button.btn:active,.btn:active{transform:translateY(3px);box-shadow:
 .medal{border-radius:0;box-shadow:0 0 0 6px var(--gold-soft),8px 8px 0 rgba(0,0,0,.20);}
 #app input,#app select,#app textarea{border-radius:0;}
 .card-btn,.crumb-btn{border-radius:0;box-shadow:0 4px 0 color-mix(in srgb,var(--cw-deep) 55%,transparent);}
-.cw-skyline{height:76px;background:url("assets/pixel-skyline.svg") repeat-x bottom/auto 76px;image-rendering:pixelated;border-bottom:4px solid color-mix(in srgb,var(--cw-deep) 70%,var(--brand));pointer-events:none;animation:cw-sky 30s linear infinite;}
+.cw-skyline{height:76px;background:url("assets/cloud-workshop-logo.svg") repeat-x bottom/auto 76px;image-rendering:pixelated;border-bottom:4px solid color-mix(in srgb,var(--cw-deep) 70%,var(--brand));pointer-events:none;animation:cw-sky 30s linear infinite;}
 @keyframes cw-sky{to{background-position-x:480px;}}
 .cw-cloud-float{position:absolute;width:76px;height:auto;image-rendering:pixelated;pointer-events:none;animation:cw-drift 6s steps(6) infinite alternate;z-index:1;}
 @keyframes cw-drift{from{transform:translateX(0);}to{transform:translateX(28px);}}
@@ -5681,11 +5681,11 @@ a.btn:active,button.btn:active,.btn:active{transform:translateY(3px);box-shadow:
 @media (prefers-reduced-motion:reduce){.cw-skyline,.cw-cloud-float{animation:none;}}
 </style>
 <meta name="theme-color" content="#17752e">
-<meta name="description" content="Cloud Workshop - kodlama, 3D tasarım ve oyun dersleri için yeşil pixel-art atölye.">
+<meta name="description" content="Cloud Workshop - kodlama, 3D tasarım ve oyun dersleri için modern kodlama atölyesi.">
 </head>
-<link rel="stylesheet" href="assets/pixel-all.css?v=cwpixel4">
+<link rel="stylesheet" href="assets/shadcn-all.css?v=cwshadcn4">
 <body>
-<header class="top"><button type="button" class="logo" data-act="nav" data-view='{"name":"home"}' aria-label="Cloud Workshop ana sayfa"><img class="cw-logo-img" src="assets/pixel-cloud.svg" alt="" width="40" height="40">Cloud <b>Workshop</b></button><nav id="crumb" aria-label="Konum"></nav><div id="user"></div></header>
+<header class="top"><button type="button" class="logo" data-act="nav" data-view='{"name":"home"}' aria-label="Cloud Workshop ana sayfa"><img class="cw-logo-img" src="assets/cloud-workshop-logo.svg" alt="" width="40" height="40">Cloud <b>Workshop</b></button><nav id="crumb" aria-label="Konum"></nav><div id="user"></div></header>
 <main id="app"></main>
 <div id="overlay"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -70021,13 +70021,13 @@ function magTeachArm() {
  var header=document.querySelector('header.top');
  if(header&&header.parentNode){header.after(sky);}else{document.body.prepend(sky);}
  var foot=document.createElement('footer');foot.className='cw-footer';
- foot.innerHTML='<img src="assets/pixel-cloud.svg" alt="" width="38" height="38"><span class="cw-footer-brand">Cloud Workshop</span><span>Kodla, tasarla, oyna.</span>';
+ foot.innerHTML='<img src="assets/cloud-workshop-logo.svg" alt="" width="38" height="38"><span class="cw-footer-brand">Cloud Workshop</span><span>Kodla, tasarla, oyna.</span>';
  document.body.appendChild(foot);
- function decorate(){document.querySelectorAll('.hero-stage').forEach(function(el){if(el.querySelector('.cw-cloud-float'))return;var img=document.createElement('img');img.className='cw-cloud-float';img.src='assets/pixel-cloud.svg';img.alt='';img.setAttribute('aria-hidden','true');img.style.top='10px';img.style.right='16px';el.appendChild(img);});}
+ function decorate(){document.querySelectorAll('.hero-stage').forEach(function(el){if(el.querySelector('.cw-cloud-float'))return;var img=document.createElement('img');img.className='cw-cloud-float';img.src='assets/cloud-workshop-logo.svg';img.alt='';img.setAttribute('aria-hidden','true');img.style.top='10px';img.style.right='16px';el.appendChild(img);});}
  decorate();
  var app=document.getElementById('app');
  if(app&&window.MutationObserver){new MutationObserver(decorate).observe(app,{childList:true,subtree:true});}
 }catch(e){}})();
 </script>
-<script src="assets/pixel-all.js?v=cwpixel4"></script></body>
+</body>
 </html>
