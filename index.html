@@ -5683,6 +5683,7 @@ a.btn:active,button.btn:active,.btn:active{transform:translateY(3px);box-shadow:
 <meta name="theme-color" content="#17752e">
 <meta name="description" content="Cloud Workshop - kodlama, 3D tasarım ve oyun dersleri için yeşil pixel-art atölye.">
 </head>
+<link rel="stylesheet" href="assets/pixel-all.css?v=cwpixel4">
 <body>
 <header class="top"><button type="button" class="logo" data-act="nav" data-view='{"name":"home"}' aria-label="Cloud Workshop ana sayfa"><img class="cw-logo-img" src="assets/pixel-cloud.svg" alt="" width="40" height="40">Cloud <b>Workshop</b></button><nav id="crumb" aria-label="Konum"></nav><div id="user"></div></header>
 <main id="app"></main>
@@ -8527,7 +8528,7 @@ function k3GorevHtml() {
 }
 function k3StageHtml() {
   const g = L.course.g, no = L.topic.no, d = k3Done(g, no);
-  return `<div class="sx k3 pz-in" id="k3w"><iframe class="k3-frame" id="k3-frame" title="Küp Dünyası" src="kup3d.html?v=ccf8a944d4#g=${g}&l=${no}&d=${d.join(",")}" allow="autoplay"></iframe></div>`;
+  return `<div class="sx k3 pz-in" id="k3w"><iframe class="k3-frame" id="k3-frame" title="Küp Dünyası" src="kup3d.html?v=cwpixel4#g=${g}&l=${no}&d=${d.join(",")}" allow="autoplay"></iframe></div>`;
 }
 function k3RozetHtml() {
   const g = L.course.g, no = L.topic.no, t = L.topic, Ls = k3Lesson(g, no), n = k3Done(g, no).length, N = Ls.levels.length, bl = k3Blocks(g, no);
@@ -70028,5 +70029,5 @@ function magTeachArm() {
  if(app&&window.MutationObserver){new MutationObserver(decorate).observe(app,{childList:true,subtree:true});}
 }catch(e){}})();
 </script>
-</body>
+<script src="assets/pixel-all.js?v=cwpixel4"></script></body>
 </html>

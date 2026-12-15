@@ -1,0 +1,160 @@
+﻿/* Cloud Workshop - EVERY component in custom pixel-art style (loaded last, wins over app CSS) */
+:root{
+  --px-deep:#0b2413; --px-ink:#102716; --px-leaf:#2fbf4f; --px-mid:#17752e;
+  --px-mid2:#1e9e45; --px-pale:#a9d18d; --px-cream:#eaffdc; --px-gold:#ffd23f; --px-gold2:#e8a00c;
+  --px-sky:#7ddcff; --px-red:#e03131; --px-paper:var(--surface,var(--panel,#ffffff));
+  --px-hard:0 6px 0 rgba(11,36,19,.9);
+  --px-ring: inset 0 0 0 3px var(--px-deep), inset -4px -4px 0 rgba(0,0,0,.16), inset 4px 4px 0 rgba(255,255,255,.20);
+  --px-ring-soft: inset 0 0 0 3px rgba(11,36,19,.55), inset -4px -4px 0 rgba(0,0,0,.08), inset 4px 4px 0 rgba(255,255,255,.28);
+  --px-checker:
+    linear-gradient(45deg, rgba(23,117,46,.09) 25%, transparent 25%, transparent 75%, rgba(23,117,46,.09) 75%),
+    linear-gradient(45deg, rgba(23,117,46,.09) 25%, transparent 25%, transparent 75%, rgba(23,117,46,.09) 75%);
+  --px-stripes: repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 4px, transparent 4px 8px);
+  --px-stripes-v: repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 4px, transparent 4px 8px);
+}
+/* 1. square everything, no rounded corners anywhere */
+*,*::before,*::after{ border-radius:0 !important; }
+html{ scrollbar-color:var(--px-mid) var(--px-cream); }
+body{
+  background-color:var(--bg,#e8f4df) !important;
+  background-image:var(--px-checker) !important; background-size:16px 16px !important;
+  background-position:0 0,8px 8px !important;
+  font-weight:700 !important;
+}
+::selection{ background:var(--px-gold) !important; color:var(--px-deep) !important; }
+::-webkit-scrollbar{ width:16px !important; height:16px !important; }
+::-webkit-scrollbar-track{ background:var(--px-cream) !important; border:3px solid var(--px-deep) !important; }
+::-webkit-scrollbar-thumb{ background:var(--px-stripes),var(--px-leaf) !important; border:3px solid var(--px-deep) !important; }
+::-webkit-scrollbar-thumb:hover{ background:var(--px-stripes),var(--px-mid2) !important; }
+:focus{ outline:none; }
+:focus-visible{ outline:3px dashed var(--px-gold2) !important; outline-offset:2px !important; }
+img,canvas,video,svg,.cw-px-emo,.cw-px-icon{ image-rendering:pixelated !important; }
+svg{ shape-rendering:crispEdges !important; }
+img{ background:var(--px-checker),var(--px-paper); background-size:16px 16px,auto; background-position:0 0,8px 8px,0 0; }
+/* pixel cursor */
+body,a,button{ cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' shape-rendering='crispEdges'%3E%3Cpath d='M4 2h14v4h4v14h-4v6l-5-5-4 5v-6H4z' fill='%232fbf4f' stroke='%230b2413' stroke-width='2'/%3E%3C/svg%3E") 4 2, auto !important; }
+/* 2. pixel typography: headings and logo in Press Start 2P */
+h1,h2,h3,h4,.brand-title,.logo,[class*="logo"],[class*="brand-title"],.hero-title,.page-title,.bp-head,.modal-title,[class*="modal-title"]{
+  font-family:"Press Start 2P","Baloo 2",sans-serif !important; line-height:1.45 !important; letter-spacing:0 !important;
+  text-shadow:3px 3px 0 rgba(23,117,46,.45) !important;
+}
+h3,h4{ font-size:.82em !important; }
+[class*="brand"]{ text-shadow:3px 3px 0 rgba(47,191,79,.55) !important; }
+/* 3. every button / clickable control = chunky pixel button with hard drop shadow */
+button,.btn,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary,
+a[class*="btn"],label[class*="btn"],[class*="-btn"],[class*="_btn"]{
+  border-radius:0 !important;
+  box-shadow:var(--px-ring), var(--px-hard) !important;
+  font-family:"Baloo 2","Nunito",sans-serif !important; font-weight:800 !important;
+  background-image:var(--px-stripes) !important;
+  transition:transform .06s steps(2) !important, box-shadow .06s steps(2) !important;
+}
+button:hover,.btn:hover,[role="button"]:hover{ filter:brightness(1.07) saturate(1.1); }
+button:active,.btn:active,[role="button"]:active{ transform:translateY(4px) !important; box-shadow:var(--px-ring),0 2px 0 rgba(11,36,19,.9) !important; }
+button:disabled,.btn:disabled,[disabled]{ transform:none !important; box-shadow:var(--px-ring-soft) !important; filter:grayscale(.6) contrast(.9); }
+.btn.primary,button.primary,[class*="primary"]{ background-image:var(--px-stripes),var(--px-stripes-v) !important; text-shadow:2px 2px 0 rgba(0,0,0,.35); }
+.btn.ghost,button.ghost{ background-image:var(--px-stripes) !important; }
+small.btn,button.small,.btn.small{ box-shadow:var(--px-ring-soft),0 4px 0 rgba(11,36,19,.85) !important; }
+/* tabs, nav pills, chips, tags, badges, grades: square pixel chips */
+.tab,.nav-btn,.chip,[class*="chip"],.tag,[class*="tag"],.badge,[class*="badge"],.grade,.lit,.count,[class*="count"],.pill,[class*="pill"],summary{
+  border-radius:0 !important; box-shadow:inset 0 0 0 2px var(--px-deep), inset -3px -3px 0 rgba(0,0,0,.15), inset 3px 3px 0 rgba(255,255,255,.25), 0 3px 0 rgba(11,36,19,.85) !important;
+  font-weight:800 !important;
+}
+/* 4. cards, panels, tiles, boxes, sheets: pixel frames with hard shadow */
+[class*="card"],[class*="panel"],[class*="tile"],[class*="sheet"],
+[class*="-box"],[class*="_box"],.box,.frame,[class*="frame"]{
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 3px var(--px-deep), inset -5px -5px 0 rgba(0,0,0,.10), inset 5px 5px 0 rgba(255,255,255,.18), 7px 7px 0 rgba(11,36,19,.35) !important;
+}
+[class*="card"]{ background-image:var(--px-checker) !important; background-size:16px 16px !important; background-position:0 0,8px 8px !important; }
+[class*="card"]:hover{ transform:translate(-2px,-2px); box-shadow:inset 0 0 0 3px var(--px-deep), inset -5px -5px 0 rgba(0,0,0,.10), inset 5px 5px 0 rgba(255,255,255,.18), 10px 10px 0 rgba(11,36,19,.35) !important; }
+/* list rows / items / options */
+[class*="row"],[class*="item"],[class*="opt"],[class*="choice"],[class*="level"],[class*="lesson"]{
+  border-radius:0 !important;
+}
+.topic,[class*="topic"],[class*="-row"],[class*="a11y-opt"],[class*="breed"],[class*="sprite"]{
+  box-shadow:inset 0 0 0 3px rgba(11,36,19,.6), inset -4px -4px 0 rgba(0,0,0,.10), inset 4px 4px 0 rgba(255,255,255,.20), 4px 4px 0 rgba(11,36,19,.3) !important;
+}
+/* 5. coding blocks (Scratch-style): stepped pixel blocks, category colours kept */
+.blk,.cblock,[class*="blk"],[class*="block"],.sbf-b{
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 3px rgba(11,36,19,.65), inset -5px -5px 0 rgba(0,0,0,.18), inset 5px 5px 0 rgba(255,255,255,.22), 5px 5px 0 rgba(11,36,19,.4) !important;
+  background-image:var(--px-stripes) !important;
+  font-family:"Baloo 2","Nunito",sans-serif !important; font-weight:800 !important;
+  clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px)) !important;
+}
+.blk:active,.cblock:active{ transform:translateY(3px); }
+/* 6. inputs, selects, textareas: inset pixel wells */
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select,textarea{
+  border-radius:0 !important; box-shadow:inset 0 0 0 3px var(--px-deep), inset -3px -3px 0 rgba(0,0,0,.12), inset 3px 3px 0 rgba(0,0,0,.10) !important;
+  background-color:var(--bg,#e8f4df) !important; font-family:"Baloo 2","Nunito",sans-serif !important; font-weight:700 !important;
+}
+input:focus,select:focus,textarea:focus{ box-shadow:inset 0 0 0 3px var(--px-deep), inset -3px -3px 0 rgba(0,0,0,.12), 0 0 0 3px var(--px-gold) !important; outline:none !important; }
+input[type="checkbox"],input[type="radio"]{ border-radius:0 !important; accent-color:var(--px-mid) !important; width:22px !important; height:22px !important; box-shadow:inset 0 0 0 2px var(--px-deep); }
+input[type="range"]{ border-radius:0 !important; accent-color:var(--px-mid) !important; height:10px !important; }
+input[type="range"]::-webkit-slider-thumb{ border-radius:0 !important; width:22px !important; height:26px !important; background:var(--px-stripes),var(--px-leaf); border:3px solid var(--px-deep) !important; box-shadow:3px 3px 0 rgba(11,36,19,.8); }
+input[type="range"]::-moz-range-thumb{ border-radius:0 !important; width:20px !important; height:24px !important; background:var(--px-leaf); border:3px solid var(--px-deep) !important; }
+input[type="file"]::file-selector-button{ border-radius:0 !important; box-shadow:var(--px-ring-soft),0 4px 0 rgba(11,36,19,.85) !important; font-weight:800; }
+/* 7. progress: segmented pixel blocks */
+progress{ border-radius:0 !important; appearance:none !important; height:20px !important; box-shadow:inset 0 0 0 3px var(--px-deep) !important; background:var(--bg,#e8f4df) !important; }
+progress::-webkit-progress-bar{ background:var(--px-checker),var(--bg,#e8f4df); background-size:16px 16px; }
+progress::-webkit-progress-value{ background:repeating-linear-gradient(90deg,var(--px-leaf) 0 12px,var(--px-mid) 12px 16px) !important; }
+progress::-moz-progress-bar{ background:repeating-linear-gradient(90deg,var(--px-leaf) 0 12px,var(--px-mid) 12px 16px); }
+[role="progressbar"],[class*="prog"]{ border-radius:0 !important; box-shadow:inset 0 0 0 3px var(--px-deep) !important; }
+[role="progressbar"] > *,[class*="prog"] > *,[class*="progress"] > *{
+  background-image:repeating-linear-gradient(90deg,transparent 0 12px,rgba(11,36,19,.45) 12px 16px) !important; border-radius:0 !important;
+}
+/* metres / bars / meters */
+meter{ border-radius:0 !important; height:20px !important; box-shadow:inset 0 0 0 3px var(--px-deep); }
+meter::-webkit-meter-bar{ background:var(--bg,#e8f4df); border-radius:0; }
+meter::-webkit-meter-optimum-value{ background:repeating-linear-gradient(90deg,var(--px-leaf) 0 12px,var(--px-mid) 12px 16px); }
+/* 8. modals, dialogs, overlays, toasts, popups, tours */
+dialog,[role="dialog"],[class*="modal"],[class*="popup"],[class*="popover"],[class*="tooltip"],[class*="tour"],#toast,[class*="toast"]{
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 4px var(--px-deep), inset -6px -6px 0 rgba(0,0,0,.12), inset 6px 6px 0 rgba(255,255,255,.22), 10px 10px 0 rgba(11,36,19,.45) !important;
+  background-image:var(--px-checker) !important; background-size:16px 16px !important; background-position:0 0,8px 8px !important;
+}
+dialog::backdrop,[class*="overlay"]{ background:rgba(11,36,19,.72) !important; }
+/* 9. tables */
+table{ border-collapse:separate !important; border-spacing:0 !important; box-shadow:inset 0 0 0 3px var(--px-deep), 7px 7px 0 rgba(11,36,19,.3); }
+th,td{ border:2px solid rgba(11,36,19,.45) !important; border-radius:0 !important; }
+th{ font-family:"Press Start 2P",sans-serif !important; font-size:.72em !important; background-image:var(--px-stripes) !important; }
+tr:nth-child(even) td{ background:var(--px-checker); background-size:16px 16px; background-position:0 0,8px 8px; }
+/* 10. icons, avatars, emoji holders: pixel tiles */
+[class*="ico"],[class*="icon"],[class*="avatar"],[class*="emoji"],.big-ico,.ld-emo{
+  border-radius:0 !important; image-rendering:pixelated !important;
+  box-shadow:inset 0 0 0 3px rgba(11,36,19,.6), inset -4px -4px 0 rgba(0,0,0,.12), inset 4px 4px 0 rgba(255,255,255,.22) !important;
+  background-color:var(--px-cream) !important;
+}
+.cw-px-emo,.cw-px-icon{ width:1.18em !important; height:1.18em !important; display:inline-block !important; vertical-align:-.22em !important; margin:0 .07em !important; object-fit:contain !important; box-shadow:none !important; background:none !important; border:0 !important; }
+.cw-px-icon{ width:auto !important; height:1.18em !important; }
+/* 11. media frames: photos, canvases, games, video, embeds, galleries, stages */
+.cw-px-frame,canvas.cw-px-frame,iframe,[class*="stage"],[class*="arena"],[class*="board"],[class*="sx-editor"],[class*="sx-frame"],.sx,.web-fr,#web-fr{
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 4px var(--px-deep), inset -6px -6px 0 rgba(0,0,0,.14), inset 6px 6px 0 rgba(255,255,255,.18), 8px 8px 0 rgba(11,36,19,.35) !important;
+}
+canvas{ image-rendering:pixelated !important; }
+[class*="album"] img,[class*="gal"] img,[class*="grid"] img{ box-shadow:inset 0 0 0 3px var(--px-deep), 5px 5px 0 rgba(11,36,19,.35) !important; }
+img[src*="badges"],[class*="badge"] img{ image-rendering:pixelated !important; filter:saturate(1.15) contrast(1.05); }
+/* header / footer bars */
+header,footer,[class*="header"],[class*="topbar"],[class*="navbar"],[class*="footer"]{
+  border-radius:0 !important;
+}
+header,[class*="header"]{ box-shadow:inset 0 -5px 0 var(--px-deep), 0 4px 0 rgba(11,36,19,.35) !important; }
+footer,[class*="footer"]{ box-shadow:inset 0 5px 0 var(--px-deep) !important; }
+/* theme toggle / a11y buttons / icon-only buttons get a pixel tile */
+.a11y-btn,[class*="theme"],[class*="toggle"]{ box-shadow:var(--px-ring-soft),0 4px 0 rgba(11,36,19,.85) !important; background-image:var(--px-checker) !important; background-size:16px 16px !important; }
+/* details / summary lesson hints */
+details{ border-radius:0 !important; box-shadow:inset 0 0 0 3px rgba(11,36,19,.55), 5px 5px 0 rgba(11,36,19,.25) !important; }
+/* dark mode keeps the deep-green pixel frame readable */
+[data-theme="dark"] body,[data-theme="dark"]{ --px-checker:linear-gradient(45deg, rgba(169,209,141,.10) 25%, transparent 25%, transparent 75%, rgba(169,209,141,.10) 75%),linear-gradient(45deg, rgba(169,209,141,.10) 25%, transparent 25%, transparent 75%, rgba(169,209,141,.10) 75%); }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+/* small/card titles: Press Start is wide, so size them down (no mid-word breaks) */
+.course-card h2{ font-size:.54rem !important; line-height:1.6 !important; }
+.lesson-card h2,.lesson-card h3,.lesson-card h4{ font-size:.7rem !important; line-height:1.55 !important; }
+.cat-h{ font-size:.62rem !important; line-height:1.5 !important; }
+.welcome h1{ font-size:1.3rem !important; }
+.course-head h1,.ch-row h1{ font-size:1.05rem !important; }
+.sx-title,.bp-head{ font-size:.85rem !important; }
+h2{ font-size:1.05rem !important; }

@@ -11,3 +11,7 @@ Green pixel-art rebrand of the Maker Atölye site (gh-pages branch).
 Run locally: `python -m http.server 8765` then open http://127.0.0.1:8765/
 
 Deploy: push this folder to the `gh-pages` branch of the GitHub Pages repo.
+
+## Pixel-art restyle (assets/pixel-all.css + assets/pixel-all.js)
+
+Every component is custom pixel art: square hard-shadow buttons/cards/inputs/modals, segmented progress bars, pixel coding blocks, Press Start 2P headings, checker/dither backgrounds, custom pixel cursor and scrollbars. The JS turns every emoji, small SVG icon, raster image and canvas into pixel art at runtime. The Scratch editor page (scratch3/editor.html) carries the same square/pixel rules in its own style block.
