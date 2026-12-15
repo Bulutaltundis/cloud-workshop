@@ -5647,43 +5647,12 @@ details.refl summary { cursor: pointer; font-weight: 700; color: var(--muted); }
 
 </style>
 
-<style id="cloud-workshop-pixel">
-/* ===== Cloud Workshop - green pixel-art theme (overlay) ===== */
-@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
-:root{--cw-deep:#102716;--cw-leaf:#2fbf4f;--cw-coin:#ffd23f;}
-body{background-color:var(--bg);background-image:linear-gradient(45deg,color-mix(in srgb,var(--brand) 6%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in srgb,var(--brand) 6%,transparent) 75%),linear-gradient(45deg,color-mix(in srgb,var(--brand) 6%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in srgb,var(--brand) 6%,transparent) 75%);background-size:32px 32px;background-position:0 0,16px 16px;}
-header.top{border-bottom:4px solid color-mix(in srgb,var(--brand) 75%,var(--cw-deep));box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 30%,transparent);padding-top:12px;padding-bottom:12px;}
-.logo{font-family:'Press Start 2P','Baloo 2',sans-serif;font-size:.88rem;letter-spacing:.01em;text-transform:uppercase;text-shadow:2px 2px 0 color-mix(in srgb,var(--gold) 55%,transparent);}
-.logo b{color:var(--brand);}
-.logo i{border-radius:0;border:3px solid var(--cw-deep);box-shadow:3px 3px 0 color-mix(in srgb,var(--cw-deep) 65%,transparent);}
-.cw-logo-img{width:62px;height:34px;flex:none;image-rendering:pixelated;border-radius:0;border:3px solid color-mix(in srgb,var(--cw-deep) 72%,transparent);background:var(--ok-soft);box-shadow:3px 3px 0 color-mix(in srgb,var(--cw-deep) 65%,transparent);padding:2px;box-sizing:border-box;}
-a.btn,button.btn,.btn{border-radius:0;border:3px solid color-mix(in srgb,var(--cw-deep) 62%,var(--line));box-shadow:0 5px 0 color-mix(in srgb,var(--cw-deep) 55%,transparent);}
-a.btn:active,button.btn:active,.btn:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--cw-deep) 55%,transparent);}
-.btn.primary{border-color:color-mix(in srgb,var(--cw-deep) 70%,var(--brand));box-shadow:0 5px 0 color-mix(in srgb,var(--cw-deep) 72%,var(--brand));}
-.course-card,.hero-stage,.cert,.class-card,.cf-card{border-radius:0;border:3px solid color-mix(in srgb,var(--cw-deep) 45%,var(--line));box-shadow:8px 8px 0 color-mix(in srgb,var(--brand) 20%,transparent);}
-.course-card:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 color-mix(in srgb,var(--brand) 28%,transparent);}
-.hero h1{text-shadow:3px 3px 0 color-mix(in srgb,var(--gold) 42%,transparent);}
-.hero-stage{background-image:radial-gradient(color-mix(in srgb,var(--brand) 15%,transparent) 2px,transparent 2.6px);background-size:18px 18px;overflow:hidden;}
-.mini-block{border-radius:0;border:2px solid color-mix(in srgb,var(--cw-deep) 60%,transparent);box-shadow:3px 3px 0 rgba(0,0,0,.20);}
-.medal{border-radius:0;box-shadow:0 0 0 6px var(--gold-soft),8px 8px 0 rgba(0,0,0,.20);}
-#app input,#app select,#app textarea{border-radius:0;}
-.card-btn,.crumb-btn{border-radius:0;box-shadow:0 4px 0 color-mix(in srgb,var(--cw-deep) 55%,transparent);}
-.cw-skyline{height:76px;background:url("assets/cloud-workshop-logo.svg") repeat-x bottom/auto 76px;image-rendering:pixelated;border-bottom:4px solid color-mix(in srgb,var(--cw-deep) 70%,var(--brand));pointer-events:none;animation:cw-sky 30s linear infinite;}
-@keyframes cw-sky{to{background-position-x:480px;}}
-.cw-cloud-float{position:absolute;width:76px;height:auto;image-rendering:pixelated;pointer-events:none;animation:cw-drift 6s steps(6) infinite alternate;z-index:1;}
-@keyframes cw-drift{from{transform:translateX(0);}to{transform:translateX(28px);}}
-.cw-footer{background:#0d3b1a;color:#eaffdc;border-top:4px solid var(--cw-coin);padding:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;text-align:center;}
-.cw-footer img{width:56px;height:30px;image-rendering:pixelated;background:#e8f4df;border:3px solid #081a0b;padding:2px;box-sizing:border-box;}
-.cw-footer-brand{font-family:'Press Start 2P','Baloo 2',sans-serif;font-size:.85rem;letter-spacing:.02em;text-transform:uppercase;text-shadow:2px 2px 0 #17752e;}
-@media (max-width:640px){.cw-skyline{height:52px;background-size:auto 52px;}.logo{font-size:.72rem;}.cw-logo-img{width:36px;height:36px;}}
-@media (prefers-reduced-motion:reduce){.cw-skyline,.cw-cloud-float{animation:none;}}
-</style>
+<!-- premium: pixel layer removed -->
 <meta name="theme-color" content="#17752e">
 <meta name="description" content="Cloud Workshop - kodlama, 3D tasarım ve oyun dersleri için modern kodlama atölyesi.">
 </head>
-<link rel="stylesheet" href="assets/shadcn-all.css?v=cwshadcn4">
+<link rel="stylesheet" href="assets/premium.css?v=cw-premium1">
+<script src="assets/premium.js" defer></script>
 <body>
 <header class="top"><button type="button" class="logo" data-act="nav" data-view='{"name":"home"}' aria-label="Cloud Workshop ana sayfa"><img class="cw-logo-img" src="assets/cloud-workshop-logo.svg" alt="" width="40" height="40">Cloud <b>Workshop</b></button><nav id="crumb" aria-label="Konum"></nav><div id="user"></div></header>
 <main id="app"></main>
