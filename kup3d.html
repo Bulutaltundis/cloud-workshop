@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Küp Dünyası</title>
+<title>Küp Dünyası · Cloud Workshop</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Baloo 2 ve Nunito (SIL Open Font License 1.1) — Google Fonts'tan yerel kopya: okul ağı kapalıyken de çalışır, öğrenci tarayıcısı üçüncü tarafa istek atmaz. Yalnızca Türkçe için gereken latin ve latin-ext alt kümeleri. */
@@ -138,7 +138,7 @@
    COLOUR gök mavisi, çimen yeşili, toprak; vurgu turuncu (çalıştır), blok kategorileri
    TYPE Baloo 2 + Nunito
    LAYOUT dizüstü: solda dünya %60, sağda kod; telefon: üstte dünya, altta kod */
-:root{color-scheme:light dark;--bg:light-dark(#e9eef2,#11161b);--panel:light-dark(#ffffff,#1b232b);--ink:light-dark(#1d2630,#e8eef3);--muted:light-dark(#56636f,#9fb0be);--line:light-dark(#d3dbe2,#2c3843);--go:#e8731b;--mot:#3d7be0;--act:#8f55d6;--ctl:#e09a1b;--ok:#2f9e57;--bad:#d64545}
+:root{color-scheme:light dark;--bg:light-dark(#e8f4df,#071a0b);--panel:light-dark(#ffffff,#0f2b16);--ink:light-dark(#102716,#eaffdc);--muted:light-dark(#47634b,#a9cfa0);--line:light-dark(#a9d18d,#275c33);--go:#e8731b;--mot:#3d7be0;--act:#8f55d6;--ctl:#e09a1b;--ok:#2f9e57;--bad:#d64545}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -148,12 +148,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system
 .top h1{font:800 clamp(1.2rem,2vw,1.6rem)/1.05 "Baloo 2",system-ui;margin:0;letter-spacing:-.01em}
 .tabs,.lv,.heroes{display:flex;gap:6px;flex-wrap:wrap}
 .tab,.lvb,.hb{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:4px 10px;font:800 .9rem Nunito;cursor:pointer}
-.tab[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.tab[aria-pressed=true]{background:#17752e;border-color:#17752e;color:#fff}
 .lvb{width:34px;padding:4px 0}.lvb[aria-pressed=true]{border-color:var(--go);color:var(--go)}.lvb.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .hb{display:flex;align-items:center;gap:6px;padding:2px 8px 2px 3px}.hb i{width:22px;height:22px;border-radius:6px;display:block}.hb[aria-pressed=true]{border-color:var(--go)}
 .lvlab{font-weight:800;color:var(--muted);font-size:.85rem}
 .wrap{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:10px;padding:0 12px 10px}
-.world{position:relative;border-radius:14px;overflow:hidden;border:5px solid #5d636a;box-shadow:0 4px 0 #3c4146;background:#8fcdf2;min-height:0;touch-action:none}
+.world{position:relative;border-radius:14px;overflow:hidden;border:5px solid #17752e;box-shadow:0 4px 0 #3c4146;background:#8fcdf2;min-height:0;touch-action:none}
 .world canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
 .world canvas:active{cursor:grabbing}
 .task{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
@@ -263,9 +263,23 @@ button, input { font-family: inherit; }
 .blk.loopcue{animation:loopcue 1s ease-in-out 6;outline:4px solid #ffc83d;outline-offset:2px;z-index:2;position:relative}
 @keyframes loopcue{0%,100%{transform:scale(1)}50%{transform:scale(1.14);box-shadow:0 0 0 6px rgba(255,200,61,.45)}}
 </style>
+<style id="cloud-workshop-pixel-kup">
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+body{background-color:var(--bg);}
+.top{border-bottom:4px solid #17752e;box-shadow:0 4px 0 rgba(23,117,46,.30);background:var(--panel);}
+.top h1{font-family:'Press Start 2P','Baloo 2',sans-serif;font-size:clamp(.95rem,2vw,1.25rem);display:flex;align-items:center;gap:10px;text-shadow:2px 2px 0 rgba(232,160,12,.45);}
+.cw-logo-img{width:40px;height:40px;flex:none;image-rendering:pixelated;border:3px solid #102716;background:#d8f3c3;box-shadow:3px 3px 0 rgba(16,39,22,.55);padding:2px;box-sizing:border-box;}
+.cw-brand-small{font-size:.62em;color:#17752e;text-shadow:none;}
+.tab,.lvb,.hb{border-radius:0;border:3px solid #102716;box-shadow:0 4px 0 rgba(16,39,22,.45);}
+.tab:active,.lvb:active,.hb:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(16,39,22,.45);}
+.world{border-radius:0;border-color:#17752e;box-shadow:6px 6px 0 rgba(16,39,22,.35);}
+</style>
+
 
 <header class="top">
-  <h1>Küp Dünyası</h1>
+  <h1><img class="cw-logo-img" src="assets/pixel-cloud.svg" alt="" width="38" height="38"> Küp Dünyası <span class="cw-brand-small">Cloud Workshop</span></h1>
   <nav class="tabs" id="tabs" aria-label="Sınıf"></nav>
   <span class="lvlab bt">Bölüm</span><div class="lv" id="lv" aria-label="Bölüm"></div>
   <div class="heroes" id="heroes" aria-label="Karakter"></div>
